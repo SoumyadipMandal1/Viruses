@@ -16,9 +16,13 @@ int main()
     }
     else if (pid == 0) // child process
     {
-        // This process runs infinitely
+        // Infinite process are created and
+        // they are executing printf continuously
         while (1)
+        {
+            fork();
             printf("Hello World!\n");
+        }
 
         // As this is a child process,
         // this process does not terminates until killed manually
