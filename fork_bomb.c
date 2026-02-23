@@ -1,13 +1,12 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <sys/types.h>
 #include <unistd.h>
 
 int main()
 {
-    pid_t pid;
-
     // fork a child process
-    pid = fork();
+    pid_t pid = fork();
 
     if (pid < 0)
     { // error occured
@@ -17,11 +16,12 @@ int main()
     else if (pid == 0) // child process
     {
         // Infinite process are created and
-        // they are executing printf continuously
+        // each process is taking away 4000 bytes of RAM
         while (1)
         {
             fork();
-            printf("Hello World!\n");
+
+            int *array = (int *)malloc(sizeof(int) * 1000);
         }
 
         // As this is a child process,
